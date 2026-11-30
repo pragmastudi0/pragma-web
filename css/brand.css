@@ -1,0 +1,274 @@
+/* ============================================================
+   pragma. studio — capa de marca
+   Fuente: PRAGMA_BRANDBOOK v1.0 (nov 2026). Se carga después de la
+   hoja de cada página y unifica paleta, tipografías, firma, píldoras
+   y cuadrícula. Si algo de acá contradice una hoja de página, gana esto.
+   ============================================================ */
+
+:root {
+  /* 5.1–5.3 Paleta oficial */
+  --crema: #F2F0E9;
+  --bordo: #7F1518;
+  --tinta: #1A1A1A;
+  --gris-calido: #E6E3DA;
+  --gris-texto: #5E5B54;
+  --bordo-claro: #C2545A; /* solo sobre fondos oscuros: signos y números */
+
+  /* 6.1 Tipografías */
+  --font-inter: 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-playfair: 'Playfair Display', Georgia, 'Times New Roman', serif;
+
+  /* 7.2 Cuadrícula */
+  --grid-module: 90px;
+  --grid-line: 2px;
+}
+
+body { font-feature-settings: 'cv11', 'ss01'; }
+
+/* ═══════════════ FIRMA pragma. studio (4.1) ═══════════════
+   p del logo en imagen (nunca tipeada) + "ragma" Playfair Italic Bold
+   + punto circular + "studio" Inter Medium. Escala con --sig. */
+.firma {
+  display: inline-block;
+  font-size: var(--sig, 1.6rem);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--tinta);
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.firma-p {
+  display: inline;
+  height: 0.76em;
+  width: auto;
+  vertical-align: -0.245em;
+}
+.firma-ragma {
+  font-family: var(--font-playfair);
+  font-style: italic;
+  font-weight: 700;
+  color: inherit;
+}
+.firma-dot {
+  display: inline-block;
+  width: 0.19em;
+  height: 0.19em;
+  border-radius: 50%;
+  background: var(--bordo);
+  margin-left: 0.05em;
+}
+.firma-studio {
+  font-family: var(--font-inter);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 0.6em;
+  color: var(--gris-texto);
+  margin-left: 0.4em;
+}
+/* Sobre tinta (4.3): p y ragma crema, punto bordó claro, studio crema 60 % */
+.firma--oscura { color: var(--crema); }
+.firma--oscura .firma-dot { background: var(--bordo-claro); }
+.firma--oscura .firma-studio { color: rgba(242, 240, 233, 0.6); }
+
+/* Firma dentro de la píldora del nav: el contenedor conserva su caja */
+.nav-logo.firma {
+  display: inline-block;
+  font-size: var(--sig, 1.6rem);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--tinta);
+  letter-spacing: 0;
+  padding: 0.55rem 1.2rem 0.7rem;
+}
+
+.footer-brand.firma { --sig: 1.75rem; display: inline-block; }
+
+@media (max-width: 768px) {
+  .nav-logo.firma { --sig: 1.35rem; padding: 0.5rem 0.9rem 0.55rem; }
+}
+
+/* ═══════════════ TITULARES (6.2) ═══════════════
+   Inter ExtraBold con tracking negativo; una palabra en Playfair Italic. */
+.hero-title,
+.big-heading,
+.closing-title,
+.spot-title,
+h2.section-heading,
+.section-title,
+.final-cta h2 {
+  font-family: var(--font-inter);
+  font-weight: 800;
+  font-style: normal;
+}
+.hero-title { letter-spacing: -0.04em; }
+.big-heading,
+.closing-title { letter-spacing: -0.035em; }
+.spot-title,
+h2.section-heading,
+.section-title,
+.final-cta h2 { letter-spacing: -0.03em; }
+
+.case-title,
+.card-title,
+.need-title,
+.step-title,
+.integ-name,
+.marca-name {
+  font-family: var(--font-inter);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Palabra destacada: Playfair Display Italic ExtraBold.
+   Bordó sobre claro; crema sobre tinta o bordó (6.2). */
+.hero-title em,
+.big-heading em,
+.closing-title em,
+.spot-title em,
+.section-title em,
+h2.section-heading em,
+.final-cta h2 em,
+.card-title-em,
+h1 em,
+h2 em,
+h3 em {
+  font-family: var(--font-playfair);
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--bordo);
+}
+.spot-title em,
+.closing-title em,
+.closing h2 em,
+.case--spot h3 em { color: var(--crema); }
+
+/* Números de pasos y citas en Playfair Italic (7.3) */
+.step-num {
+  font-family: var(--font-playfair);
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* ═══════════════ PÍLDORA CON PUNTO (7.3.1) ═══════════════
+   Reemplaza la etiqueta en mayúsculas con línea. */
+.eyebrow,
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: auto;
+  padding: 0.45rem 1rem 0.45rem 0.8rem;
+  border: 1.5px solid rgba(26, 26, 26, 0.22);
+  border-radius: 999px;
+  font-family: var(--font-inter);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--tinta);
+  background: rgba(242, 240, 233, 0.7);
+}
+.eyebrow-rule {
+  width: 0.55rem !important;
+  height: 0.55rem !important;
+  border-radius: 50%;
+  background: var(--bordo) !important;
+  flex-shrink: 0;
+}
+.section-tag::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--bordo);
+  flex-shrink: 0;
+}
+/* Sobre oscuro: borde crema 28 %, punto bordó claro */
+.closing .eyebrow,
+.case--spot .eyebrow {
+  border-color: rgba(242, 240, 233, 0.28);
+  color: var(--crema);
+  background: transparent;
+}
+.closing .eyebrow-rule,
+.case--spot .eyebrow-rule { background: var(--bordo-claro) !important; }
+
+/* ═══════════════ CUADRÍCULA DE 90 px (7.2) ═══════════════ */
+.grid-crema {
+  background-color: var(--crema);
+  background-image:
+    linear-gradient(var(--gris-calido) var(--grid-line), transparent var(--grid-line)),
+    linear-gradient(90deg, var(--gris-calido) var(--grid-line), transparent var(--grid-line));
+  background-size: var(--grid-module) var(--grid-module);
+  background-position: -1px -1px;
+}
+.grid-gris {
+  background-color: var(--gris-calido);
+  background-image:
+    linear-gradient(var(--crema) var(--grid-line), transparent var(--grid-line)),
+    linear-gradient(90deg, var(--crema) var(--grid-line), transparent var(--grid-line));
+  background-size: var(--grid-module) var(--grid-module);
+  background-position: -1px -1px;
+}
+.grid-tinta {
+  background-color: var(--tinta);
+  background-image:
+    linear-gradient(rgba(242, 240, 233, 0.045) var(--grid-line), transparent var(--grid-line)),
+    linear-gradient(90deg, rgba(242, 240, 233, 0.045) var(--grid-line), transparent var(--grid-line));
+  background-size: var(--grid-module) var(--grid-module);
+  background-position: -1px -1px;
+}
+.grid-bordo {
+  background-color: var(--bordo);
+  background-image:
+    linear-gradient(rgba(242, 240, 233, 0.07) var(--grid-line), transparent var(--grid-line)),
+    linear-gradient(90deg, rgba(242, 240, 233, 0.07) var(--grid-line), transparent var(--grid-line));
+  background-size: var(--grid-module) var(--grid-module);
+  background-position: -1px -1px;
+}
+
+/* ═══════════════ WHATSAPP (sin verdes: 5.10) ═══════════════
+   El botón flotante y el del nav pasan a bordó con ícono crema, sin sombras. */
+.whatsapp-float,
+.nav-wa {
+  background: var(--bordo) !important;
+  color: var(--crema) !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+.whatsapp-float:hover,
+.nav-wa:hover { background: var(--tinta) !important; box-shadow: none !important; }
+
+/* Texto claro sobre botones oscuros/bordó: crema, no blanco */
+.nav-cta,
+.btn-solid,
+.lang-toggle button.active,
+.skip-link { color: var(--crema); }
+.nav-cta-arrow { background: var(--crema); }
+.btn-arrow { color: var(--crema); }
+
+/* Secciones en gris cálido: cuadrícula en crema (7.2) */
+.needs,
+.team-section {
+  background-image:
+    linear-gradient(var(--crema) var(--grid-line), transparent var(--grid-line)),
+    linear-gradient(90deg, var(--crema) var(--grid-line), transparent var(--grid-line));
+  background-size: var(--grid-module) var(--grid-module);
+  background-position: -1px -1px;
+}
+
+/* Fondo de página: crema con cuadrícula de 90 px (7.2 / 12.1.4).
+   Las secciones con fondo propio la tapan y usan su variante. */
+body {
+  background-color: var(--crema);
+  background-image:
+    linear-gradient(var(--gris-calido) var(--grid-line), transparent var(--grid-line)),
+    linear-gradient(90deg, var(--gris-calido) var(--grid-line), transparent var(--grid-line));
+  background-size: var(--grid-module) var(--grid-module);
+  background-position: -1px -1px;
+}
+
+/* La píldora nunca se estira dentro de grillas o flex en columna */
+.process-head .eyebrow { justify-self: start; }
