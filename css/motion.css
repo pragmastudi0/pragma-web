@@ -45,7 +45,7 @@
   /* Valores por componente */
   --m-r: 24px;
   --m-line-w: 1px;
-  --m-line-c: rgba(10, 10, 10, 0.14);
+  --m-line-c: rgba(26, 26, 26, 0.14);
 }
 
 /* Mobile: mismos efectos, con menos recorrido y algo más breves */
@@ -68,8 +68,8 @@
 .integ, .team-card, .marca-card { --m-r: 20px; }
 .project-card { --m-r: 22px; }
 .step { --m-line-w: 2px; --m-line-c: var(--text-primary); }
-.hero-proof { --m-line-c: rgba(10, 10, 10, 0.12); }
-.section-heading { --m-line-c: rgba(10, 10, 10, 0.10); }
+.hero-proof { --m-line-c: rgba(26, 26, 26, 0.12); }
+.section-heading { --m-line-c: rgba(26, 26, 26, 0.10); }
 @media (max-width: 768px) {
   .case { --m-r: 18px; }
 }
@@ -95,10 +95,10 @@ html.motion [data-m="fade"]:not(.is-in) { opacity: 0; }
 
 /* — eyebrow: la regla se dibuja y la etiqueta entra desde ella — */
 html.motion [data-m="eyebrow"]:not(.is-done) .eyebrow-rule {
-  transform-origin: left center;
+  transform-origin: center;
   transition: scale 0.9s var(--ease-inout) var(--m-delay, 0ms);
 }
-html.motion [data-m="eyebrow"]:not(.is-in) .eyebrow-rule { scale: 0 1; }
+html.motion [data-m="eyebrow"]:not(.is-in) .eyebrow-rule { scale: 0; }
 html.motion [data-m="eyebrow"]:not(.is-done) > :not(.eyebrow-rule) {
   transition:
     opacity var(--m-dur) var(--ease-out) calc(var(--m-delay, 0ms) + 140ms),
@@ -106,7 +106,7 @@ html.motion [data-m="eyebrow"]:not(.is-done) > :not(.eyebrow-rule) {
 }
 html.motion [data-m="eyebrow"]:not(.is-in) > :not(.eyebrow-rule) {
   opacity: 0;
-  translate: -14px 0;
+  translate: -8px 0;
 }
 
 /* — lines / words: títulos con máscara —
@@ -216,12 +216,12 @@ html.motion [data-m-scroll="expand"]:not(.is-full) {
     top: 100%;
     left: 0.75rem;
     right: 0.75rem;
-    background: rgba(247, 246, 242, 0.96);
+    background: rgba(242, 240, 233, 0.96);
     -webkit-backdrop-filter: blur(20px);
     backdrop-filter: blur(20px);
     padding: 1.5rem;
     gap: 0.5rem;
-    border: 1px solid rgba(10, 10, 10, 0.10);
+    border: 1px solid rgba(26, 26, 26, 0.10);
     border-radius: 20px;
     margin-top: 0.5rem;
     visibility: hidden;
@@ -281,7 +281,7 @@ html.motion [data-m-scroll="expand"]:not(.is-full) {
 
   .team-card:hover .team-photo { scale: 1.05; }
   .need:hover .need-title { translate: 0.6rem 0; color: var(--accent-bordo); }
-  .integ:hover { border-color: rgba(107, 28, 28, 0.35); }
+  .integ:hover { border-color: rgba(127, 21, 24, 0.35); }
 }
 
 @keyframes m-arrow-diag {

@@ -2,20 +2,20 @@
    pragma studio — estilos de páginas legales (privacidad)
    ============================================================ */
 :root {
-  --bg: #f7f6f2;
-  --bg-2: #eeece5;
+  --bg: #F2F0E9;
+  --bg-2: #E6E3DA;
   --card: #ffffff;
-  --ink: #0a0a0a;
-  --ink-2: #555;
-  --ink-3: #888;
-  --line: rgba(10, 10, 10, 0.1);
-  --bordo: #6b1c1c;
-  --bordo-hover: #8a2626;
-  --warn-bg: #fdf4e3;
-  --warn-line: #e4c37a;
-  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-head: 'Syne', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --ink: #1A1A1A;
+  --ink-2: #5E5B54;
+  --ink-3: #5E5B54;
+  --line: rgba(26, 26, 26, 0.1);
+  --bordo: #7F1518;
+  --bordo-hover: #1A1A1A;
+  --warn-bg: #E6E3DA;
+  --warn-line: #7F1518;
+  --font-sans: 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-head: 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -24,7 +24,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 body {
   font-family: var(--font-sans);
-  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  background: var(--bg);
   color: var(--ink);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -39,19 +39,11 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.5rem;
-  background: rgba(247, 246, 242, 0.85);
+  background: rgba(242, 240, 233, 0.85);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.legal-nav a.logo {
-  font-family: var(--font-head);
-  font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  color: var(--ink);
-}
-.legal-nav a.logo span { color: var(--bordo); font-weight: 700; }
+.legal-nav a.logo { --sig: 1.45rem; }
 .legal-nav a.back {
   font-size: 0.9rem;
   text-decoration: none;
@@ -133,14 +125,15 @@ li { margin-bottom: 0.5rem; }
 /* Aviso de pendientes */
 .legal-pending {
   background: var(--warn-bg);
-  border: 1px solid var(--warn-line);
+  border: 0;
+  border-left: 3px solid var(--warn-line);
   border-radius: 12px;
   padding: 1rem 1.25rem;
   margin: 1.25rem 0;
   font-size: 0.92rem;
-  color: #6a4a12;
+  color: var(--ink);
 }
-.legal-pending strong { color: #6a4a12; }
+.legal-pending strong { color: var(--ink); }
 
 /* Tabla de cookies */
 .table-wrap { overflow-x: auto; margin: 1rem 0 1.5rem; }
@@ -162,7 +155,7 @@ th {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
-  background: rgba(10, 10, 10, 0.02);
+  background: rgba(26, 26, 26, 0.02);
 }
 td { color: var(--ink-2); }
 
@@ -173,7 +166,7 @@ td { color: var(--ink-2); }
   font-weight: 500;
   font-size: 0.92rem;
   background: var(--bordo);
-  color: #fff;
+  color: #F2F0E9;
   border: none;
   border-radius: 999px;
   padding: 0.65rem 1.3rem;

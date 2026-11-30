@@ -1,22 +1,22 @@
     :root {
-      --brand: #1e293b;
-      --brand-2: #334155;
-      --accent: #0ea5e9;
-      --accent-dark: #0284c7;
-      --bg: #f8fafc;
+      --brand: #1A1A1A;
+      --brand-2: #1A1A1A;
+      --accent: #7F1518;
+      --accent-dark: #1A1A1A;
+      --bg: #F2F0E9;
       --card: #ffffff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --ok: #059669;
-      --danger: #dc2626;
+      --border: #E6E3DA;
+      --text: #1A1A1A;
+      --muted: #5E5B54;
+      --ok: #7F1518;
+      --danger: #7F1518;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-family: 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
       font-size: 15px;
       line-height: 1.45;
     }
@@ -26,13 +26,14 @@
       padding: 24px 16px 96px;
     }
     header {
-      background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
-      color: #f8fafc;
+      background: var(--brand);
+      color: #F2F0E9;
       padding: 32px 20px;
       border-radius: 12px;
       margin-bottom: 20px;
-      box-shadow: 0 2px 8px rgba(15,23,42,.08);
+      box-shadow: none;
     }
+    header .header-logo { --sig: 1.35rem; margin-bottom: 16px; }
     header h1 {
       margin: 0 0 8px;
       font-size: 22px;
@@ -40,7 +41,7 @@
     }
     header p {
       margin: 0;
-      color: #cbd5e1;
+      color: rgba(242, 240, 233, 0.8);
       font-size: 14px;
     }
     .progress {
@@ -59,7 +60,7 @@
     }
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-dark) 100%);
+      background: var(--accent);
       transition: width .25s ease;
       width: 0%;
     }
@@ -75,7 +76,7 @@
       border-radius: 10px;
       padding: 20px;
       margin-bottom: 14px;
-      box-shadow: 0 1px 2px rgba(15,23,42,.04);
+      box-shadow: none;
     }
     .card h2 {
       margin: 0 0 4px;
@@ -121,7 +122,7 @@
     input:focus, textarea:focus, select:focus {
       outline: none;
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(14,165,233,.15);
+      box-shadow: 0 0 0 3px rgba(127, 21, 24, 0.15);
     }
     textarea {
       resize: vertical;
@@ -144,7 +145,7 @@
       transition: background .1s, border-color .1s;
     }
     .radios label:hover, .checks label:hover {
-      background: #f1f5f9;
+      background: #E6E3DA;
     }
     .radios input, .checks input {
       margin-top: 2px;
@@ -156,7 +157,7 @@
     .radios label:has(input:checked),
     .checks label:has(input:checked) {
       border-color: var(--accent);
-      background: #f0f9ff;
+      background: #F2F0E9;
     }
     .row-2 {
       display: grid;
@@ -176,7 +177,7 @@
     button.primary {
       width: 100%;
       background: var(--brand);
-      color: white;
+      color: #F2F0E9;
       border: 0;
       padding: 14px;
       border-radius: 10px;
@@ -184,9 +185,9 @@
       font-weight: 600;
       cursor: pointer;
       transition: background .15s, transform .05s;
-      box-shadow: 0 2px 8px rgba(15,23,42,.15);
+      box-shadow: none;
     }
-    button.primary:hover { background: #0f172a; }
+    button.primary:hover { background: #1A1A1A; }
     button.primary:active { transform: scale(.99); }
     .footer-note {
       font-size: 12px;
@@ -198,7 +199,7 @@
     /* Modal */
     .backdrop {
       position: fixed; inset: 0;
-      background: rgba(15,23,42,.55);
+      background: rgba(26, 26, 26,.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -213,7 +214,7 @@
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+      box-shadow: none;
     }
     .modal-header {
       padding: 18px 20px;
@@ -253,11 +254,11 @@
       cursor: pointer;
       text-decoration: none;
     }
-    .btn.whatsapp { background: #25d366; color: white; border-color: #25d366; }
-    .btn.whatsapp:hover { background: #128c7e; }
-    .btn.secondary:hover { background: #f1f5f9; }
+    .btn.whatsapp { background: #7F1518; color: #F2F0E9; border-color: #7F1518; }
+    .btn.whatsapp:hover { background: #1A1A1A; }
+    .btn.secondary:hover { background: #E6E3DA; }
     .resumen {
-      background: #f8fafc;
+      background: #F2F0E9;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 12px;
@@ -266,7 +267,7 @@
       max-height: 180px;
       overflow-y: auto;
       white-space: pre-wrap;
-      font-family: -apple-system, monospace;
+      font-family: 'Inter', system-ui, sans-serif; font-variant-numeric: tabular-nums;
     }
     .toast {
       position: fixed;
@@ -274,12 +275,12 @@
       left: 50%;
       transform: translateX(-50%);
       background: var(--ok);
-      color: white;
+      color: #F2F0E9;
       padding: 10px 20px;
       border-radius: 8px;
       font-size: 14px;
       font-weight: 600;
-      box-shadow: 0 4px 12px rgba(0,0,0,.2);
+      box-shadow: none;
       z-index: 200;
       opacity: 0;
       transition: opacity .2s;

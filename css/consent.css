@@ -3,14 +3,14 @@
    Paleta y tipografías alineadas con el sitio.
    ============================================================ */
 #pragma-consent {
-  --pc-bg: #ffffff;
-  --pc-ink: #0a0a0a;
-  --pc-ink-2: #666666;
-  --pc-line: rgba(10, 10, 10, 0.12);
-  --pc-bordo: #6b1c1c;
-  --pc-bordo-hover: #8a2626;
-  --pc-green: #22c55e;
-  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --pc-bg: #F2F0E9;
+  --pc-ink: #1A1A1A;
+  --pc-ink-2: #5E5B54;
+  --pc-line: rgba(26, 26, 26, 0.12);
+  --pc-bordo: #7F1518;
+  --pc-bordo-hover: #1A1A1A;
+  --pc-green: #7F1518;
+  font-family: 'Inter', system-ui, 'Helvetica Neue', Arial, sans-serif;
   color: var(--pc-ink);
 }
 
@@ -40,7 +40,7 @@
   background: var(--pc-bg);
   border: 1px solid var(--pc-line);
   border-radius: 16px;
-  box-shadow: 0 16px 48px rgba(10, 10, 10, 0.16);
+  box-shadow: none;
   padding: 1.1rem 1.25rem;
   display: flex;
   align-items: center;
@@ -49,7 +49,7 @@
 }
 
 .pc-banner-text { flex: 1 1 320px; min-width: 260px; }
-.pc-banner-text strong { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; }
+.pc-banner-text strong { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 1rem; }
 .pc-banner-text p { margin: 0.3rem 0 0; color: var(--pc-ink-2); font-size: 0.9rem; line-height: 1.5; }
 .pc-banner-text a { color: var(--pc-bordo); text-decoration: underline; }
 
@@ -75,7 +75,7 @@
 .pc-btn:hover { transform: translateY(-1px); }
 .pc-btn:focus-visible { outline: 2px solid var(--pc-bordo); outline-offset: 2px; }
 
-.pc-btn-solid { background: var(--pc-bordo); color: #fff; }
+.pc-btn-solid { background: var(--pc-bordo); color: #F2F0E9; }
 .pc-btn-solid:hover { background: var(--pc-bordo-hover); }
 
 /* Rechazar: mismo tamaño y peso que Aceptar (igual facilidad) */
@@ -98,7 +98,7 @@
 .pc-modal-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(10, 10, 10, 0.5);
+  background: rgba(26, 26, 26, 0.5);
   backdrop-filter: blur(2px);
 }
 .pc-modal-card {
@@ -109,7 +109,7 @@
   overflow-y: auto;
   background: var(--pc-bg);
   border-radius: 18px;
-  box-shadow: 0 24px 60px rgba(10, 10, 10, 0.3);
+  box-shadow: none;
   animation: pc-rise 0.3s ease;
 }
 .pc-modal-card:focus { outline: none; }
@@ -121,13 +121,13 @@
   padding: 1.25rem 1.4rem;
   border-bottom: 1px solid var(--pc-line);
 }
-.pc-modal-head h2 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem; margin: 0; }
+.pc-modal-head h2 { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; font-size: 1.2rem; margin: 0; }
 .pc-close {
   background: none; border: none; cursor: pointer;
   font-size: 1.6rem; line-height: 1; color: var(--pc-ink-2);
   width: 2rem; height: 2rem; border-radius: 50%;
 }
-.pc-close:hover { color: var(--pc-ink); background: rgba(10, 10, 10, 0.05); }
+.pc-close:hover { color: var(--pc-ink); background: rgba(26, 26, 26, 0.05); }
 
 .pc-modal-body { padding: 0.5rem 1.4rem 0.75rem; }
 
@@ -144,7 +144,7 @@
 .pc-slider {
   position: relative;
   width: 42px; height: 24px;
-  background: #ccc8bf;
+  background: #5E5B54;
   border-radius: 999px;
   transition: background 0.2s ease;
   flex: none;
@@ -154,10 +154,10 @@
   position: absolute;
   top: 3px; left: 3px;
   width: 18px; height: 18px;
-  background: #fff;
+  background: #F2F0E9;
   border-radius: 50%;
   transition: transform 0.2s ease;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
 }
 .pc-switch input:checked + .pc-slider { background: var(--pc-green); }
 .pc-switch input:checked + .pc-slider::before { transform: translateX(18px); }

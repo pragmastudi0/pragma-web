@@ -52,13 +52,14 @@
   <link rel="icon" type="image/png" href="images/favicon.png">
   <link rel="shortcut icon" type="image/png" href="images/favicon.png">
   <link rel="apple-touch-icon" href="images/favicon.png">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="theme-color" content="#F2F0E9">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,700;1,800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/brand.css">
   <link rel="stylesheet" href="css/mocks.css">
   <link rel="stylesheet" href="css/motion.css">
   <!-- Movimiento: habilita los estados iniciales antes del primer pintado (ver js/motion-boot.js) -->
@@ -159,7 +160,7 @@
 
   <!-- ═══════════════ NAV ═══════════════ -->
   <nav id="navbar">
-    <a href="#" class="nav-logo">PRAGMA<span class="nav-logo-sub">studio</span></a>
+    <a href="#" class="nav-logo firma" aria-label="pragma studio — inicio" data-i18n-en-aria-label="pragma studio — home"><img class="firma-p" src="brand/logo/p_dark.png" alt="" width="348" height="412"><span class="firma-ragma">ragma</span><span class="firma-dot"></span><span class="firma-studio">studio</span></a>
     <div class="nav-links" id="navLinks">
       <a href="#servicios" data-i18n-en="Services">Servicios</a>
       <a href="proyectos.html" data-i18n-en="Work">Proyectos</a>
@@ -501,11 +502,11 @@
   <section id="equipo" class="team-section" aria-labelledby="team-title">
     <div class="wrap">
       <p class="eyebrow" data-m="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span><span data-i18n-en="Team">Equipo</span></p>
-      <h2 id="team-title" class="big-heading big-heading--sm" data-m="fill"><span data-i18n-en="The people behind">Las personas detrás de</span> <em>PRAGMA</em>.</h2>
+      <h2 id="team-title" class="big-heading big-heading--sm" data-m="fill"><span data-i18n-en="The people behind">Las personas detrás de</span> <em>pragma</em>.</h2>
       <div class="team-grid">
         <article class="team-card" data-m="clip">
           <img class="team-photo" data-m-inner src="images/gonzalo.png" width="140" height="140"
-            alt="Gonzalo Benedetto - Co-Founder &amp; Full Stack Developer en PRAGMA Studio">
+            alt="Gonzalo Benedetto - Co-Founder &amp; Full Stack Developer en pragma studio">
           <h3 data-m="rise">Gonzalo Benedetto</h3>
           <p class="team-role" data-m="rise">Co-Founder &amp; Full Stack Developer</p>
           <p class="team-bio" data-m="rise" data-i18n-en="Leads the technical definition of every project: architecture, development of complex features and production deploys. Ensures quality, scalability and execution speed at every stage.">Lidera la definición técnica de los proyectos: arquitectura, desarrollo de
@@ -514,7 +515,7 @@
         </article>
         <article class="team-card" data-m="clip">
           <img class="team-photo" data-m-inner src="images/gaspar.png" width="140" height="140"
-            alt="Gaspar Quintana Ruiz - Co-Founder &amp; Industrial Engineer en PRAGMA Studio">
+            alt="Gaspar Quintana Ruiz - Co-Founder &amp; Industrial Engineer en pragma studio">
           <h3 data-m="rise">Gaspar Quintana Ruiz</h3>
           <p class="team-role" data-m="rise">Co-Founder &amp; Industrial Engineer</p>
           <p class="team-bio" data-m="rise" data-i18n-en="Combines full-stack development and process optimization to turn real needs into scalable digital solutions. Code reviews, testing and continuous improvement on every release.">Combina desarrollo full stack y optimización de procesos para convertir necesidades reales
@@ -522,11 +523,11 @@
         </article>
         <article class="team-card" data-m="clip">
           <img class="team-photo" data-m-inner src="images/facundo.png" width="140" height="140"
-            alt="Facundo Lamoratta - Co-Founder &amp; Growth Lead en PRAGMA Studio">
+            alt="Facundo Lamoratta - Co-Founder &amp; Growth Lead en pragma studio">
           <h3 data-m="rise">Facundo Lamoratta</h3>
           <p class="team-role" data-m="rise">Co-Founder &amp; Growth Lead</p>
-          <p class="team-bio" data-m="rise" data-i18n-en="Leads sales and client relationships: discovery, follow-up and brand growth. Drives PRAGMA's social presence, connecting tech and business.">Lidera el área comercial y la relación con clientes: descubrimiento, seguimiento y
-            crecimiento de la marca. Impulsa la presencia de PRAGMA en redes conectando tecnología y negocio.</p>
+          <p class="team-bio" data-m="rise" data-i18n-en="Leads sales and client relationships: discovery, follow-up and brand growth. Drives Pragma's social presence, connecting tech and business.">Lidera el área comercial y la relación con clientes: descubrimiento, seguimiento y
+            crecimiento de la marca. Impulsa la presencia de Pragma en redes conectando tecnología y negocio.</p>
         </article>
       </div>
     </div>
@@ -556,7 +557,7 @@
   <footer>
     <div class="footer-top" data-m="fade">
       <div class="footer-col footer-col-brand">
-        <span class="footer-brand">pragma<span class="footer-brand-sub">studio</span></span>
+        <span class="footer-brand firma" role="img" aria-label="pragma studio"><img class="firma-p" src="brand/logo/p_dark.png" alt="" width="348" height="412"><span class="firma-ragma">ragma</span><span class="firma-dot"></span><span class="firma-studio">studio</span></span>
         <p data-i18n-en="Custom digital solutions. Websites, systems, CRMs and apps built for real businesses.">Soluciones digitales a medida. Webs, sistemas, CRMs y apps para negocios reales.</p>
       </div>
       <div class="footer-col">
@@ -575,7 +576,7 @@
       </div>
     </div>
     <div class="footer-bottom" data-m="fade">
-    <span class="footer-brand" style="font-size: 1.15rem;">pragma<span class="footer-brand-sub">studio</span></span>
+    <span class="footer-brand firma" role="img" aria-label="pragma studio"><img class="firma-p" src="brand/logo/p_dark.png" alt="" width="348" height="412"><span class="firma-ragma">ragma</span><span class="firma-dot"></span><span class="firma-studio">studio</span></span>
     <span class="footer-copy" data-i18n-en="© 2026 Pragma Studio. All rights reserved.">© 2026 Pragma Studio. Todos los derechos reservados.</span>
     <div class="footer-socials">
       <a href="https://www.instagram.com/pragmasolucionesdigitales/" target="_blank" rel="noopener"

@@ -19,7 +19,7 @@
   background: var(--bg-primary);
   border-radius: 26px;
   padding: 1rem;
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: none;
 }
 
 .mc-head {
@@ -62,14 +62,13 @@
   gap: 0.35rem;
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
-  background: #dcf1e3;
-  color: #166534;
+  background: #E6E3DA;  color: #7F1518;
   font-size: 0.74rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.mc-live { width: 7px; height: 7px; border-radius: 999px; background: #22c55e; }
+.mc-live { width: 7px; height: 7px; border-radius: 999px; background: #7F1518; }
 
 .mc-time { align-self: center; font-size: 0.75rem; color: var(--text-secondary); }
 
@@ -82,7 +81,7 @@
   border-radius: 16px 16px 4px 16px;
   background: var(--accent-bordo);
   border-color: var(--accent-bordo);
-  color: #fff;
+  color: #F2F0E9;
 }
 
 .mc-toast {
@@ -97,7 +96,7 @@
   font-size: 0.82rem;
 }
 
-.mc-toast-dot { width: 8px; height: 8px; border-radius: 999px; background: #4ade80; flex-shrink: 0; }
+.mc-toast-dot { width: 8px; height: 8px; border-radius: 999px; background: #C2545A; flex-shrink: 0; }
 
 /* Tablero de oportunidades */
 .mk-cols {
@@ -119,18 +118,19 @@
 }
 
 .mk-label b { color: var(--text-secondary); font-weight: 500; }
-.mk-new { background: #e7eaf3; }
-.mk-sent { background: #e4e9f7; color: #1e3a8a; }
-.mk-neg { background: #fbeccc; color: #8a4b08; }
-.mk-won { background: #dcf1e3; color: #166534; }
-.mk-lost { background: #f7dede; color: var(--accent-bordo); }
+.mk-new { background: #E6E3DA; }
+.mk-sent { background: #E6E3DA; }
+.mk-neg { box-shadow: inset 0 0 0 1.5px rgba(127, 21, 24, 0.4); color: #7F1518; }
+.mk-won { background: #7F1518; color: #F2F0E9; }
+.mk-won b { color: rgba(242, 240, 233, 0.75); }
+.mk-lost { box-shadow: inset 0 0 0 1.5px rgba(26, 26, 26, 0.18); color: #5E5B54; }
 
 .mk-card {
   background: #fff;
   border: 1px solid var(--border-card);
   border-radius: 12px;
   padding: 0.7rem 0.75rem;
-  box-shadow: 0 6px 16px -12px rgba(10, 10, 10, 0.4);
+  box-shadow: none;
 }
 
 .mk-card b { display: block; }
@@ -143,7 +143,7 @@
   border: 1px solid var(--border-card);
   border-radius: 18px;
   padding: 1.1rem 1.2rem;
-  box-shadow: 0 24px 50px -28px rgba(10, 10, 10, 0.45);
+  box-shadow: none;
 }
 
 .mp-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
@@ -153,8 +153,8 @@
   font-weight: 600;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  background: #fbeccc;
-  color: #8a4b08;
+  background: #7F1518;
+  color: #F2F0E9;
 }
 
 .mp-goal {
