@@ -314,6 +314,64 @@
       } catch {}
     })();
 
+    // ═══════════════ HERO DEPTH — parallax de mouse + scroll ═══════════════
+    (function heroDepth() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const planes = document.querySelectorAll('.hero-plane');
+      const orbs = document.querySelectorAll('.depth-orb');
+      if (!planes.length && !orbs.length) return;
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const desktop = window.matchMedia('(min-width: 901px)');
+
+      let mx = 0, my = 0;      // -0.5..0.5 relativo a la ventana
+      let cmx = 0, cmy = 0;    // lerp
+      let scrollY = window.scrollY;
+
+      if (fine) {
+        window.addEventListener('mousemove', (e) => {
+          mx = e.clientX / window.innerWidth - 0.5;
+          my = e.clientY / window.innerHeight - 0.5;
+        });
+      }
+      window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
+
+      function loop() {
+        if (!desktop.matches) {
+          planes.forEach(p => { p.style.transform = ''; });
+          orbs.forEach(o => { o.style.transform = ''; });
+          requestAnimationFrame(loop);
+          return;
+        }
+        cmx += (mx - cmx) * 0.06;
+        cmy += (my - cmy) * 0.06;
+        planes.forEach(p => {
+          const dx = parseFloat(p.dataset.depthX || '0');
+          const dy = parseFloat(p.dataset.depthY || '0');
+          const sy = scrollY * (dy >= 0 ? 0.12 : 0.18);
+          p.style.transform =
+            'translate3d(' + (cmx * dx) + 'px,' + (cmy * dy - sy * 0.15) + 'px,0)';
+        });
+        orbs.forEach(o => {
+          const d = parseFloat(o.dataset.depth || '0.06');
+          o.style.transform = 'translate3d(' + (cmx * 40 * d * 6) + 'px,' + (-scrollY * d) + 'px,0)';
+        });
+        requestAnimationFrame(loop);
+      }
+      loop();
+    })();
+
+    // ═══════════════ SERVICIOS — servicio activo según scroll ═══════════════
+    (function serviciosActive() {
+      const rows = document.querySelectorAll('.servicio-row');
+      if (!rows.length || !('IntersectionObserver' in window)) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          entry.target.classList.toggle('is-active', entry.isIntersecting && entry.intersectionRatio > 0.35);
+        });
+      }, { threshold: [0.35, 0.6], rootMargin: '-20% 0px -30% 0px' });
+      rows.forEach(r => obs.observe(r));
+    })();
+
     // ═══════════════ SMOOTH SCROLL ═══════════════
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {

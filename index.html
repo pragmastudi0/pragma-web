@@ -59,17 +59,19 @@
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/experience.css">
 
   <!-- Sin JavaScript: mostrar todo el contenido (quitar loader y animaciones de revelado) -->
   <noscript>
     <style>
       .page-loader { display: none !important; }
       body.loading { overflow: auto !important; }
-      .reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-mask {
+      .reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-mask, .fx-rise {
         opacity: 1 !important;
         transform: none !important;
         filter: none !important;
       }
+      .scroll-cue, .depth-orb { display: none !important; }
     </style>
   </noscript>
 
@@ -168,6 +170,11 @@
   <div class="grid-lens" id="gridLens" aria-hidden="true"></div>
   <div class="grid-lens-core" id="gridLensCore" aria-hidden="true"></div>
 
+  <!-- Orbes de profundidad — planos bordó muy sutiles con parallax -->
+  <div class="depth-orb depth-orb--1" data-depth="0.05" aria-hidden="true"></div>
+  <div class="depth-orb depth-orb--2" data-depth="0.08" aria-hidden="true"></div>
+  <div class="depth-orb depth-orb--3" data-depth="0.06" aria-hidden="true"></div>
+
   <!-- ═══════════════ NAV ═══════════════ -->
   <nav id="navbar">
     <a href="#" class="nav-logo">PRAGMA<span class="nav-logo-sub">studio</span></a>
@@ -204,6 +211,29 @@
 
   <!-- ═══════════════ HERO ═══════════════ -->
   <section class="hero">
+    <!-- Planos flotantes de profundidad (parallax de mouse + scroll) -->
+    <div class="hero-depth" aria-hidden="true">
+      <span class="hero-plane hero-plane--mark" data-depth-x="22" data-depth-y="16">
+        <img src="brand/logo/p_dark.png" alt="" width="360" height="360" loading="lazy">
+      </span>
+      <div class="hero-plane hero-plane--panel" data-depth-x="-34" data-depth-y="26">
+        <div class="hero-panel-bar">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="hero-panel-body">
+          <div class="hero-panel-row"><i></i><b style="width:62%"></b></div>
+          <div class="hero-panel-row"><i></i><b style="width:84%"></b></div>
+          <div class="hero-panel-row"><i></i><b style="width:48%"></b></div>
+          <div class="hero-panel-chart">
+            <span style="height:38%"></span><span style="height:62%"></span><span style="height:50%"></span><span style="height:88%"></span><span style="height:70%"></span><span style="height:100%"></span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-plane hero-plane--chip" data-depth-x="42" data-depth-y="-20">
+        <span class="hero-chip-dot"></span>
+        <span class="hero-chip-txt" data-i18n-en="Deploy in production">Deploy en producción</span>
+      </div>
+    </div>
     <div class="hero-content">
       <div class="hero-copy">
         <div class="hero-tag">
@@ -237,6 +267,10 @@
         </div>
       </div>
     </div>
+    <a href="#servicios" class="scroll-cue" aria-label="Seguí bajando" data-i18n-en-aria-label="Scroll down">
+      <span class="scroll-cue-mouse" aria-hidden="true"></span>
+      <span data-i18n-en="Scroll">Explorá</span>
+    </a>
   </section>
 
   <!-- ═══════════════ LO QUE NO OFRECEMOS ═══════════════ -->
@@ -609,6 +643,7 @@
   </footer>
 
   <script src="js/index.js"></script>
+  <script src="js/experience.js"></script>
 
   <!-- ═══════════════ WHATSAPP FLOAT ═══════════════ -->
   <a href="https://wa.me/5493512145673" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Escribinos por WhatsApp" data-i18n-en-aria-label="Message us on WhatsApp">
